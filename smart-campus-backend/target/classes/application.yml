@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  tomcat:
+    connection-timeout: 300000 # 5 minutes
+    keep-alive-timeout: 300000
+
+spring:
+  application:
+    name: smart-campus-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smart_campus?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 123456
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      # Increase timeouts for slow local inference
+      connection-timeout: 15s
+      read-timeout: 600s 
+      chat:
+        model: deepseek-r1:8b
+        options:
+          temperature: 0.1
+          timeout: 60000 # Request level timeout
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    com.smartcampus.backend: DEBUG
